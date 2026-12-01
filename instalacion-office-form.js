@@ -1,9 +1,9 @@
 (() => {
   'use strict';
 
-  const PRECIOS = Object.freeze({ 1: 399, 2: 723, 3: 972, 4: 1146 });
-  const PRECIO_DESDE_CINCO = 249;
-  const PRECIO_LISTA = 399;
+  const PRECIOS = Object.freeze({ 1: 249, 2: 498, 3: 747, 4: 996 });
+  const PRECIO_DESDE_CINCO = 199;
+  const PRECIO_LISTA = 249;
   const TELEFONO_WHATSAPP = '522221106016';
   const DATOS_PAGO = Object.freeze({
     transferencia: {
