@@ -47,6 +47,17 @@
     const regla = reglaPorCantidad(producto);
     if (!regla || opcion.id !== regla.opcionBase) return redondear(opcion.precio * cantidad);
     if (Number.isInteger(regla.cotizarDesde) && cantidad >= regla.cotizarDesde) return null;
+    // Precio especial por equipo al alcanzar una cantidad mínima.
+    const tarifaEspecial = regla.precioUnitarioDesde;
+
+    if (
+      tarifaEspecial &&
+      Number.isInteger(tarifaEspecial.cantidad) &&
+      esPrecio(tarifaEspecial.precio) &&
+      cantidad >= tarifaEspecial.cantidad
+    ) {
+      return redondear(cantidad * tarifaEspecial.precio);
+    }
     const especial = regla.preciosEspeciales?.[String(cantidad)];
     if (esPrecio(especial)) return redondear(especial);
     const tramos = (regla.tramos || [])
@@ -224,13 +235,13 @@
     const regla = reglaPorCantidad(producto);
     const opcionesVisibles = regla
       ? producto.opciones.filter((opcion) =>
-          opcion.id === regla.opcionBase || !(regla.tramos || []).some((tramo) => tramo.opcion === opcion.id))
+        opcion.id === regla.opcionBase || !(regla.tramos || []).some((tramo) => tramo.opcion === opcion.id))
       : producto.opciones;
     opcionesVisibles.forEach((opcion) => {
       const option = document.createElement('option');
       option.value = opcion.id;
       const titulo = regla && opcion.id === regla.opcionBase && productoId === 'inst-programas'
-        ? 'Office remoto' : opcion.nombre;
+        ? 'Microsoft Office' : opcion.nombre;
       option.textContent = `${titulo} — ${esPrecio(opcion.precio) ? dinero(opcion.precio) : 'A cotizar'}`;
       selector.appendChild(option);
     });
@@ -266,12 +277,12 @@
     $('#elegirAclaracion').textContent = opcion.estimado
       ? 'Precio desde; la tarifa final y los cargos adicionales se confirman por WhatsApp.'
       : (importe === null
-          ? 'Esta cantidad se agregará como pendiente de cotización.'
-          : (ahorro > 0
-              ? `${textoCantidad(producto, cantidad)}: ahorras ${dinero(ahorro)}. Precio unitario promedio.`
-              : (usaUnidades
-                  ? `${textoCantidad(producto, cantidad)}. Se aplicarán automáticamente las tarifas por volumen.`
-                  : 'Cantidad de paquetes o servicios seleccionados.')));
+        ? 'Esta cantidad se agregará como pendiente de cotización.'
+        : (ahorro > 0
+          ? `${textoCantidad(producto, cantidad)}: ahorras ${dinero(ahorro)}. Precio unitario promedio.`
+          : (usaUnidades
+            ? `${textoCantidad(producto, cantidad)}. Se aplicarán automáticamente las tarifas por volumen.`
+            : 'Cantidad de paquetes o servicios seleccionados.')));
   }
 
   function agregarArticulo(productoId, opcionId, cantidad) {
