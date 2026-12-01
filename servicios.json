@@ -194,39 +194,27 @@
       ]
     },
     "inst-programas": {
-      "nombre": "Instalación de programas",
-      "opciones": [
-        {
-          "id": "office-1",
-          "nombre": "Office remoto · 1 equipo",
-          "precio": 399
-        },
-        {
-          "id": "office-2",
-          "nombre": "Office remoto · 2 equipos",
-          "precio": 649
-        },
-        {
-          "id": "otros",
-          "nombre": "Otros programas (a cotizar)",
-          "precio": null
-        }
-      ],
-      "descuentoPorCantidad": {
-        "opcionBase": "office-1",
-        "tramos": [
-          {
-            "cantidad": 1,
-            "opcion": "office-1"
-          },
-          {
-            "cantidad": 2,
-            "opcion": "office-2"
-          }
-        ],
-        "cotizarDesde": 3,
-        "nombreUnidad": "equipos",
-        "nombreUnidadSingular": "equipo"
+  "nombre": "Instalación de programas",
+  "opciones": [
+    {
+      "id": "office",
+      "nombre": "Microsoft Office",
+      "precio": 249
+    },
+    {
+      "id": "otros",
+      "nombre": "Otros programas",
+      "precio": null
+    }
+  ],
+  "descuentoPorCantidad": {
+    "opcionBase": "office",
+    "precioUnitarioDesde": {
+      "cantidad": 5,
+      "precio": 199
+    },
+    "nombreUnidad": "equipos",
+    "nombreUnidadSingular": "equipo"
       }
     },
     "opt-sistema": {
